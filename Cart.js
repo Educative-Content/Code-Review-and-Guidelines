@@ -3,11 +3,6 @@ import React from "react";
 export default function Cart({ items, onRemove, onPlaceOrder }) {
   const total = items.reduce((sum, item) => sum + item.price, 0);
 
-  const handlePlaceOrder = () => {
-    if (items.length === 0) return;
-    onPlaceOrder();
-  };
-
   return (
     <div className="cart">
       <h2>Your Cart</h2>
@@ -23,7 +18,9 @@ export default function Cart({ items, onRemove, onPlaceOrder }) {
       <p><strong>Total: ${total.toFixed(2)}</strong></p>
       <button
         className="place-btn"
-        onClick={handlePlaceOrder}
+        onClick={() => {
+          if (items.length > 0) onPlaceOrder();
+        }}
         disabled={items.length === 0}
       >
         Place Order

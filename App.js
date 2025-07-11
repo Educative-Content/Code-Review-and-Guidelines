@@ -15,6 +15,7 @@ export default function App() {
   };
 
   const placeOrder = () => {
+    if (cartItems.length === 0) return; // Prevent empty orders
     setScreen("confirmation");
     setCartItems([]);
   };
